@@ -69,7 +69,44 @@
                         </div>
                     </div>
                 </div>
-                <div class="home-categories" id="home-categories"></div>
+                <div class="home-mode-buttons">
+                    <button id="start-course-btn" class="mode-btn course-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                        <div>
+                            <strong>Start Learning</strong>
+                            <span>Guided course from basics to advanced</span>
+                        </div>
+                    </button>
+                    <button id="explore-btn" class="mode-btn explore-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                        <div>
+                            <strong>Explore Freely</strong>
+                            <span>Jump into any visualization</span>
+                        </div>
+                    </button>
+                </div>
+                <div class="home-categories" id="home-categories" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Course Roadmap Page -->
+        <div id="course-page" class="page">
+            <div class="course-header">
+                <button id="course-back-btn" class="btn-back">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Home</span>
+                </button>
+                <div class="course-title-area">
+                    <h2>Learning Path</h2>
+                    <p class="course-subtitle">Master AI/ML from the ground up</p>
+                </div>
+                <div class="course-progress-summary">
+                    <span class="course-progress-text"><span id="course-completed">0</span> / <span id="course-total">20</span> complete</span>
+                    <div class="course-progress-bar"><div class="course-progress-fill" id="course-progress-fill"></div></div>
+                </div>
+            </div>
+            <div class="course-roadmap" id="course-roadmap">
+                <!-- Populated by course.js -->
             </div>
         </div>
 
@@ -94,7 +131,43 @@
                 </div>
             </div>
             <div class="viz-body">
-                <div class="viz-canvas-wrap" id="viz-container"></div>
+                <div class="viz-canvas-area">
+                    <div class="viz-canvas-wrap" id="viz-container"></div>
+                    <!-- Lesson Guide Panel (floats over canvas during course mode) -->
+                    <aside class="lesson-panel" id="lesson-panel">
+                        <div class="lesson-panel-drag-bar">
+                            <button id="lesson-collapse-btn" class="lesson-collapse-btn" title="Minimize guide">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+                            </button>
+                        </div>
+                        <div class="lesson-panel-inner" id="lesson-panel-inner">
+                            <div class="lesson-header">
+                                <span class="lesson-phase-badge" id="lesson-phase-badge"></span>
+                                <h3 class="lesson-title" id="lesson-title"></h3>
+                                <p class="lesson-subtitle" id="lesson-subtitle"></p>
+                            </div>
+                            <div class="lesson-step-indicator">
+                                <div class="lesson-dots" id="lesson-dots"></div>
+                                <span class="lesson-step-text">Step <span id="lesson-step-num">1</span> of <span id="lesson-step-total">10</span></span>
+                            </div>
+                            <div class="lesson-body" id="lesson-body">
+                                <h4 class="lesson-step-title" id="lesson-step-title"></h4>
+                                <div class="lesson-step-content" id="lesson-step-content"></div>
+                                <div class="lesson-step-interact" id="lesson-step-interact"></div>
+                                <div class="lesson-step-math" id="lesson-step-math"></div>
+                            </div>
+                            <div class="lesson-nav">
+                                <button id="lesson-prev" class="ctrl-btn">Previous</button>
+                                <div class="lesson-nav-spacer"></div>
+                                <button id="lesson-next" class="ctrl-btn primary">Next</button>
+                            </div>
+                        </div>
+                        <div class="lesson-minimized" id="lesson-minimized">
+                            <span class="lesson-minimized-label">Lesson Guide</span>
+                            <span class="lesson-minimized-step" id="lesson-minimized-step">Step 1/10</span>
+                        </div>
+                    </aside>
+                </div>
                 <aside class="viz-panel" id="viz-panel">
                     <div class="panel-tabs">
                         <button class="panel-tab active" data-tab="controls">Controls</button>
@@ -137,6 +210,7 @@
     <script src="js/visualizations/activations.js"></script>
     <script src="js/visualizations/loss-functions.js"></script>
     <script src="js/visualizations/conv-ops.js"></script>
+    <script src="js/course.js"></script>
     <script>NeuroViz.init();</script>
 </body>
 </html>
