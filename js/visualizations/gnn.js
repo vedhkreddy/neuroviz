@@ -950,7 +950,8 @@ NeuroViz.register({
     },
 
     destroy() {
-        // Cleanup handled by framework
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
     },
 
     resize() {

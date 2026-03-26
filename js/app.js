@@ -803,62 +803,60 @@ window.NeuroViz = (() => {
         const canvas = document.getElementById('home-canvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
-        const nodes = [];
-        const numNodes = 80;
+
+        // Subtle drifting dots — not a particle system, just quiet texture
+        const dots = [];
+        const numDots = 40;
 
         function resize() {
-            canvas.width = canvas.parentElement ? window.innerWidth - 280 : window.innerWidth;
+            canvas.width = (canvas.parentElement ? window.innerWidth - 280 : window.innerWidth);
             canvas.height = window.innerHeight;
         }
         resize();
         window.addEventListener('resize', resize);
 
-        for (let i = 0; i < numNodes; i++) {
-            nodes.push({
+        for (let i = 0; i < numDots; i++) {
+            dots.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                radius: 2 + Math.random() * 3,
-                color: colors.classColors[Math.floor(Math.random() * 4)]
+                vx: (Math.random() - 0.5) * 0.15,
+                vy: (Math.random() - 0.5) * 0.15,
+                radius: 1 + Math.random() * 1.5,
             });
         }
 
         function animate() {
-            ctx.fillStyle = 'rgba(4, 4, 16, 0.15)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            nodes.forEach(n => {
-                n.x += n.vx;
-                n.y += n.vy;
-                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+            dots.forEach(d => {
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
             });
 
-            // Connections
-            for (let i = 0; i < nodes.length; i++) {
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const d = math.dist(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
-                    if (d < 150) {
-                        const alpha = (1 - d / 150) * 0.12;
+            // Faint connections — very subtle
+            for (let i = 0; i < dots.length; i++) {
+                for (let j = i + 1; j < dots.length; j++) {
+                    const d = math.dist(dots[i].x, dots[i].y, dots[j].x, dots[j].y);
+                    if (d < 200) {
+                        const alpha = (1 - d / 200) * 0.06;
                         ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
                         ctx.lineWidth = 0.5;
                         ctx.beginPath();
-                        ctx.moveTo(nodes[i].x, nodes[i].y);
-                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.moveTo(dots[i].x, dots[i].y);
+                        ctx.lineTo(dots[j].x, dots[j].y);
                         ctx.stroke();
                     }
                 }
             }
 
-            // Nodes
-            nodes.forEach(n => {
+            // Dots
+            dots.forEach(d => {
                 ctx.beginPath();
-                ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-                ctx.fillStyle = n.color;
-                ctx.globalAlpha = 0.6;
+                ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 229, 255, 0.15)';
                 ctx.fill();
-                ctx.globalAlpha = 1;
             });
 
             homeAnimId = requestAnimationFrame(animate);

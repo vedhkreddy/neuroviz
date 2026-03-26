@@ -48,44 +48,19 @@
         <div id="home-page" class="page active">
             <canvas id="home-canvas"></canvas>
             <div class="home-content">
-                <div class="home-hero">
-                    <h1 class="hero-title">
-                        <span class="hero-line">Explore AI</span>
-                        <span class="hero-line gradient-text">Visually</span>
-                    </h1>
-                    <p class="hero-subtitle">Interactive visualizations of neural networks, machine learning algorithms, and computer vision — with full mathematical depth.</p>
-                    <div class="hero-stats">
-                        <div class="stat-card">
-                            <span class="stat-number" id="home-algo-count">24</span>
-                            <span class="stat-label">Algorithms</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number">4</span>
-                            <span class="stat-label">Categories</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number">&infin;</span>
-                            <span class="stat-label">Interactions</span>
-                        </div>
-                    </div>
+                <div class="home-top">
+                    <span class="home-badge"><span id="home-algo-count">20</span> interactive visualizations</span>
                 </div>
-                <div class="home-mode-buttons">
-                    <button id="start-course-btn" class="mode-btn course-btn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-                        <div>
-                            <strong>Start Learning</strong>
-                            <span>Guided course from basics to advanced</span>
-                        </div>
+                <h1 class="hero-title">See how machines<br>actually learn</h1>
+                <p class="hero-subtitle">Build intuition for neural networks and ML algorithms by watching them work. Tweak parameters, read the math, break things.</p>
+                <div class="home-actions">
+                    <button id="start-course-btn" class="home-primary-btn">
+                        Start the course
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
-                    <button id="explore-btn" class="mode-btn explore-btn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                        <div>
-                            <strong>Explore Freely</strong>
-                            <span>Jump into any visualization</span>
-                        </div>
-                    </button>
+                    <button id="explore-btn" class="home-secondary-btn">or explore freely</button>
                 </div>
-                <div class="home-categories" id="home-categories" style="display:none;"></div>
+                <div class="home-preview-grid" id="home-categories"></div>
             </div>
         </div>
 
@@ -211,6 +186,7 @@
     <script src="js/visualizations/loss-functions.js"></script>
     <script src="js/visualizations/conv-ops.js"></script>
     <script src="js/course.js"></script>
+    <script src="js/ai-chat.js"></script>
     <script>NeuroViz.init();</script>
 </body>
 </html>

@@ -142,6 +142,7 @@ NeuroViz.register({
             phase = 'idle';
             // Record initial positions
             centroidHistory.push(centroids.map(c => ({ x: c.x, y: c.y })));
+            if (centroidHistory.length > 500) centroidHistory.splice(0, centroidHistory.length - 300);
         }
 
         function assignPoints() {
@@ -242,6 +243,7 @@ NeuroViz.register({
                 computeNewCentroids();
                 iteration++;
                 centroidHistory.push(centroids.map(c => ({ x: c.tx, y: c.ty })));
+                if (centroidHistory.length > 500) centroidHistory.splice(0, centroidHistory.length - 300);
 
                 if (iteration >= maxIterations) {
                     converged = true;
@@ -878,6 +880,9 @@ NeuroViz.register({
         return true;
     },
 
-    destroy() {},
+    destroy() {
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
+    },
     resize() {}
 });

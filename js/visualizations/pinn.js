@@ -228,8 +228,11 @@ NeuroViz.register({
             const totalLoss = dataLoss + lambdaPhys * physLoss;
 
             dataLossHistory.push(dataLoss);
+            if (dataLossHistory.length > 500) dataLossHistory.splice(0, dataLossHistory.length - 300);
             physLossHistory.push(physLoss);
+            if (physLossHistory.length > 500) physLossHistory.splice(0, physLossHistory.length - 300);
             lossHistory.push(totalLoss);
+            if (lossHistory.length > 500) lossHistory.splice(0, lossHistory.length - 300);
 
             // Animate collocation points
             for (const cp of collocationPts) {
@@ -930,7 +933,8 @@ NeuroViz.register({
     },
 
     destroy() {
-        // Cleanup handled by framework
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
     },
 
     resize() {

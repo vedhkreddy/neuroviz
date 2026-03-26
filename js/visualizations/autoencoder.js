@@ -328,8 +328,11 @@ NeuroViz.register({
             totalKL /= patterns.length;
 
             lossHistory.push(math.clamp(totalLoss / inputSize, 0, 3));
+            if (lossHistory.length > 500) lossHistory.splice(0, lossHistory.length - 300);
             reconHistory.push(math.clamp(totalRecon / inputSize, 0, 3));
+            if (reconHistory.length > 500) reconHistory.splice(0, reconHistory.length - 300);
             klHistory.push(math.clamp(totalKL / latentDims, 0, 5));
+            if (klHistory.length > 500) klHistory.splice(0, klHistory.length - 300);
 
             epoch++;
             updateEncodedPoints();
@@ -1071,6 +1074,9 @@ NeuroViz.register({
         return true;
     },
 
-    destroy() {},
+    destroy() {
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
+    },
     resize() {}
 });

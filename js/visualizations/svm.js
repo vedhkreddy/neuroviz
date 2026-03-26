@@ -739,7 +739,9 @@ NeuroViz.register({
         return stopAnim;
     },
 
-    destroy() {},
+    destroy() {
+        NeuroViz.tooltip.hide();
+    },
 
     resize() {}
 });

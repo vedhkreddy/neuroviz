@@ -104,6 +104,7 @@ NeuroViz.register({
                 radius: 22
             };
         }
+        this._doResize = doResize;
 
         // ---- Training step ----
         function trainStep() {
@@ -148,6 +149,7 @@ NeuroViz.register({
             epoch++;
             const loss = computeLoss();
             trainingHistory.push(loss);
+            if (trainingHistory.length > 500) trainingHistory.splice(0, trainingHistory.length - 300);
 
             // Trigger weight update animation
             weightUpdateAnim = { progress: 0, dw1: totalUpdate.dw1, dw2: totalUpdate.dw2, db: totalUpdate.db };
@@ -604,10 +606,11 @@ NeuroViz.register({
     },
 
     destroy() {
-        // Cleanup handled by framework
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
     },
 
     resize() {
-        // Will be called by framework
+        if (this._doResize) this._doResize();
     }
 });

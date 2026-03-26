@@ -1013,6 +1013,9 @@ NeuroViz.register({
         return true;
     },
 
-    destroy() {},
+    destroy() {
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
+    },
     resize() {}
 });

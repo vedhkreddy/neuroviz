@@ -218,7 +218,9 @@ NeuroViz.register({
 
             epoch++;
             lossHistory.push(totalLoss / points.length);
+            if (lossHistory.length > 500) lossHistory.splice(0, lossHistory.length - 300);
             accuracyHistory.push(correct / points.length);
+            if (accuracyHistory.length > 500) accuracyHistory.splice(0, accuracyHistory.length - 300);
             boundaryNeedsUpdate = true;
 
             // Trigger animation pulses periodically
@@ -901,7 +903,8 @@ NeuroViz.register({
     },
 
     destroy() {
-        // Cleanup handled by framework
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
     },
 
     resize() {

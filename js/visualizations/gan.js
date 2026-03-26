@@ -214,7 +214,9 @@ NeuroViz.register({
                 gLoss += -Math.log(df + eps);
             }
             gLossHistory.push(math.clamp(gLoss / 20, 0, 5));
+            if (gLossHistory.length > 500) gLossHistory.splice(0, gLossHistory.length - 300);
             dLossHistory.push(math.clamp(dLoss / 20, 0, 5));
+            if (dLossHistory.length > 500) dLossHistory.splice(0, dLossHistory.length - 300);
 
             epoch++;
 
@@ -983,6 +985,9 @@ NeuroViz.register({
         return true;
     },
 
-    destroy() {},
+    destroy() {
+        NeuroViz.tooltip.hide();
+        if (typeof stopAnim === 'function') stopAnim();
+    },
     resize() {}
 });

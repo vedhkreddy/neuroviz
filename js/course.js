@@ -416,7 +416,6 @@
     function showExplorePage() {
         document.getElementById('course-page').classList.remove('active');
         document.getElementById('home-page').classList.add('active');
-        document.getElementById('home-categories').style.display = '';
     }
 
     // ---- Initialize ----
